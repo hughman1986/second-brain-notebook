@@ -303,6 +303,98 @@ YYYY-MM-DD - descriptive-title.md
 - 封存筆記：在 `40_Archives/目錄.md` 註明封存原因。
 - Inbox 筆記：在 `00_Inbox/目錄.md` 標明 `needs-review`、缺少來源或待分類原因。
 
+## Tooling / YouTube Transcript Capture
+
+本知識庫會常用 YouTube 字幕作為 inbox 資料來源。處理 YouTube 連結時，優先使用固定工具，不要手寫一次性腳本。
+
+工具位置：
+
+```text
+toolbox/youtube_transcript_to_inbox.py
+```
+
+指定 Python 環境：
+
+```text
+C:\Users\User\anaconda3\envs\py_3_13_13\python.exe
+```
+
+需要套件：
+
+```text
+youtube-transcript-api
+yt-dlp
+```
+
+安裝或更新套件：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' -m pip install youtube-transcript-api yt-dlp
+```
+
+抓取 YouTube 字幕到 `00_Inbox/`：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' toolbox/youtube_transcript_to_inbox.py "<youtube-url>"
+```
+
+工具行為：
+
+- 使用 `yt-dlp` 抓影片 metadata，例如 title、channel、canonical URL。
+- 使用 `youtube-transcript-api` 抓公開可取得的字幕。
+- 字幕語言優先順序預設為 `zh-TW`、`zh-Hant`、`zh`、`en`。
+- 輸出 Markdown 到 `00_Inbox/YYYY-MM-DD - slug-transcript.md`。
+- 若 `00_Inbox/` 已有相同 `source:` 的逐字稿，工具會更新既有檔案，避免重複。
+- 成功後會同步更新 `00_Inbox/目錄.md`，狀態標記為 `captured / needs-review`。
+- 若影片沒有公開字幕、需要登入或字幕抓取失敗，不要建立空檔案，也不要更新目錄。
+
+抓完字幕後，逐字稿仍只是 `Capture` 階段。若使用者要求整理內容，再依 `CODE` 和 `PARA` 另行萃取、分類與輸出。
+
+## Tooling / PDF Extraction
+
+本知識庫會常用 PDF 作為 inbox 資料來源。處理 PDF 時，優先使用固定工具做原始抽取，不要手寫一次性腳本。
+
+工具位置：
+
+```text
+toolbox/pdf_extract_to_inbox.py
+```
+
+指定 Python 環境：
+
+```text
+C:\Users\User\anaconda3\envs\py_3_13_13\python.exe
+```
+
+需要套件：
+
+```text
+pymupdf
+```
+
+安裝或更新套件：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' -m pip install pymupdf
+```
+
+抽取 PDF 到 `00_Inbox/`：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' toolbox/pdf_extract_to_inbox.py "<pdf-path>"
+```
+
+工具行為：
+
+- 使用 `PyMuPDF` 讀取 PDF metadata、頁數、每頁可選取文字與內嵌圖片。
+- 輸出 Markdown 到 `00_Inbox/YYYY-MM-DD - slug-extract.md`。
+- 抽出的圖片保存到 `00_Inbox/assets/<pdf-slug>/`，並在 Markdown 內記錄頁碼與相對連結。
+- 若 `00_Inbox/` 已有相同 `source:` 的 PDF 抽取筆記，工具會更新既有檔案，避免重複。
+- 成功後會同步更新 `00_Inbox/目錄.md`，狀態標記為 `captured / needs-review`。
+- 這版只做 raw extraction：不做 OCR，不做 AI 視覺解讀，不直接產生摘要或行動項目。
+
+抽完 PDF 後，抽取檔仍只是 `Capture` 階段。若使用者要求整理內容，再依 `CODE` 和 `PARA` 另行萃取、分類與輸出。
+
 ## Handling New Inputs
 
 當使用者提供新資料時，agent 應該：
