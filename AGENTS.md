@@ -1,22 +1,17 @@
 # 第二大腦 AI 工作規範
 
-本資料夾是一個 Markdown-based second brain。任何 AI agent 在這裡整理資料時，都要依照 Tiago Forte《Building a Second Brain》的核心方法工作：`CODE`、`PARA`、`Progressive Summarization`，並以「未來可利用」為最終目標。
+本資料夾是 Markdown-based second brain。AI agent 整理資料時，依 Tiago Forte《Building a Second Brain》的 `CODE`、`PARA`、`Progressive Summarization` 工作，目標是讓資料成為未來可支援行動、決策、創作與專案推進的知識資產。
 
 ## Core Principles
 
-- 不只是收藏資料，要把資料轉成可以支援行動、決策、創作與專案推進的知識資產。
 - 優先保留與使用者目標、責任、興趣、輸出有關的內容。
-- 每次整理資料時，都要問：
-  - 這份資料未來可能用在哪裡？
-  - 它支援哪個 project、area、resource topic，或應該 archive？
-  - 有沒有 next action？
-  - 能不能轉化成文章、簡報、決策、清單、研究卡片或其他 output？
-- 內容使用繁體中文為主，保留必要英文方法名與專有名詞，例如 `CODE`、`PARA`、`Progressive Summarization`。
-- 優先產出清楚、可搜尋、可重用的 Markdown，而不是過度複雜的分類。
+- 每次整理都問：未來可用在哪裡？支援哪個 project、area、resource，或該 archive？有無 next action？可否轉成文章、簡報、決策、清單、研究卡片或其他 output？
+- 內容以繁體中文為主，必要英文方法名與專有名詞保留原文，如 `CODE`、`PARA`、`Progressive Summarization`。
+- 產出清楚、可搜尋、可重用的 Markdown；避免過度分類。
 
-## Folder Structure
+## Folder Structure / PARA
 
-若資料夾尚未存在，agent 可以在需要時建立以下結構：
+必要時可建立：
 
 ```text
 00_Inbox/
@@ -27,166 +22,25 @@
 90_Outputs/
 ```
 
-### 00_Inbox
-
-暫存尚未整理、歸類不明、或需要使用者確認的資料。
-
-適合：
-
-- 剛貼上的文章、連結、摘錄、想法
-- 來源不完整的資料
-- 尚不確定要放入 `Projects`、`Areas` 或 `Resources` 的內容
-
-若不確定歸類，先放入 `00_Inbox/`，並在筆記 frontmatter 或 tags 標記 `needs-review`。
-
-### 10_Projects
-
-放有明確成果、期限、完成條件的短中期工作。
-
-判斷標準：
-
-- 有 deadline 或預期完成時間
-- 有明確 deliverable
-- 完成後可以移到 `40_Archives/`
-
-範例：
-
-- 寫一篇文章
-- 準備一次簡報
-- 完成某個研究報告
-- 規劃一次旅行
-- 建立一套自動化流程
-
-### 20_Areas
-
-放需要長期維護、沒有明確結束時間的責任領域。
-
-判斷標準：
-
-- 需要持續注意與維持標準
-- 不是一次性完成
-- 常與生活、工作、健康、財務、人際、學習有關
-
-範例：
-
-- 健康管理
-- 財務管理
-- 職涯發展
-- 家庭責任
-- 個人學習系統
-
-### 30_Resources
-
-放未來可能有用的主題資料、研究素材、興趣與參考內容。
-
-判斷標準：
-
-- 沒有立即專案用途
-- 不是必須長期維護的責任
-- 但未來可能支援創作、研究、決策或專案
-
-範例：
-
-- AI 工具
-- 寫作方法
-- 心智模型
-- 投資概念
-- 書籍摘要
-- 產業研究
-
-### 40_Archives
-
-放已完成、暫停、過期、不再活躍，但仍可能需要查找的資料。
-
-適合：
-
-- 完成的 projects
-- 不再維護的 areas
-- 過期 resources
-- 舊版本輸出
-
-Archive 不是刪除，而是降低干擾。
-
-### 90_Outputs
-
-放由筆記轉化出的成果。
-
-範例：
-
-- 文章草稿
-- 簡報大綱
-- 決策 memo
-- 行動清單
-- SOP
-- 研究報告
-- 腳本
-- 課程或教學稿
+- `00_Inbox/`：尚未整理、來源不完整、歸類不明或需使用者確認的文章、連結、摘錄、想法等。不確定時先放這裡，frontmatter 或 tags 標記 `needs-review`。
+- `10_Projects/`：有明確成果、期限、完成條件的短中期工作；完成後可移到 `40_Archives/`。例：文章、簡報、研究報告、旅行、流程自動化。
+- `20_Areas/`：需長期維護、沒有明確結束時間的責任領域。例：健康、財務、職涯、家庭、學習系統。
+- `30_Resources/`：無立即專案用途、非責任領域，但未來可能支援創作、研究、決策或專案的主題素材。例：AI 工具、寫作方法、心智模型、投資概念、書摘、產業研究。
+- `40_Archives/`：已完成、暫停、過期或不再活躍但仍可能查找的 projects、areas、resources、舊 outputs。Archive 是降低干擾，不是刪除。
+- `90_Outputs/`：由筆記轉化出的成果，如文章草稿、簡報大綱、決策 memo、行動清單、SOP、研究報告、腳本、課程或教學稿。
 
 ## CODE Workflow
 
-每次整理新資料時，依照 `CODE` 流程處理。
+整理新資料時依序執行：
 
-### 1. Capture
-
-捕捉原始資料中值得保留的部分。
-
-要做：
-
-- 保留來源、作者、網址、日期或上下文。
-- 摘出與使用者目標可能相關的段落、觀點、數據、問題、靈感。
-- 避免完整搬運大量原文，優先摘要與引用短句。
-- 如果資料太長，先建立 concise summary，再保留必要 highlights。
-
-Capture 時要回答：
-
-- 這份資料在說什麼？
-- 哪些部分值得未來回來看？
-- 它可能支援什麼行動、決策或輸出？
-
-### 2. Organize
-
-依照 `PARA` 決定資料位置。
-
-優先順序：
-
-1. 如果資料支援正在進行、有明確成果的事情，放入 `10_Projects/`。
-2. 如果資料關於需要長期維護的責任，放入 `20_Areas/`。
-3. 如果資料是未來可能有用的主題素材，放入 `30_Resources/`。
-4. 如果資料已完成、過期或不再活躍，放入 `40_Archives/`。
-5. 如果仍不確定，放入 `00_Inbox/` 並標記 `needs-review`。
-
-不要根據資料「主題」直接分類到 Resources，而要先判斷它是否支援目前 project 或 area。
-
-### 3. Distill
-
-用 `Progressive Summarization` 萃取重點，讓未來能快速重用。
-
-每份整理後的筆記建議包含：
-
-- `Summary`：3-7 句說明核心內容。
-- `Key Ideas`：最重要的概念、模型、洞察。
-- `Highlights`：值得保留的短摘錄或重點句。
-- `Bolded / Distilled Points`：用粗體標出真正重要的二次萃取重點。
-- `Implications`：這些內容對使用者可能代表什麼。
-
-萃取時避免把所有內容都視為重點。重點應該少而清楚。
-
-### 4. Express
-
-把資料轉成可用輸出，而不是停在筆記。
-
-每份整理後的筆記都要盡量產生：
-
-- `Action Items`：可執行的下一步。
-- `Possible Outputs`：可以轉化成的文章、簡報、專案素材、決策 memo、SOP、清單。
-- `Questions`：值得後續研究或請使用者確認的問題。
-- `Related Notes`：可連到的相關筆記或主題。
-
-如果資料沒有立即行動，也要至少說明未來可能在哪些情境下使用。
+1. `Capture`：保留來源、作者、網址、日期或上下文；摘出與使用者目標相關的段落、觀點、數據、問題、靈感；避免大量搬運原文，優先摘要與短引文；長資料先做 concise summary，再留必要 highlights。回答：它在說什麼？哪些值得回看？支援什麼行動、決策或輸出？
+2. `Organize`：依 `PARA` 放置。優先順序：支援活躍且有成果的事 -> `10_Projects/`；長期責任 -> `20_Areas/`；未來可能有用的主題素材 -> `30_Resources/`；完成、過期、不活躍 -> `40_Archives/`；仍不確定 -> `00_Inbox/` + `needs-review`。不要只因主題相似就放 Resources，先判斷是否支援目前 project 或 area。
+3. `Distill`：用 `Progressive Summarization` 萃取，讓未來快速重用。筆記建議含 `Summary`（3-7 句）、`Key Ideas`、`Highlights`、`Distilled Points`（用粗體標出真正重要的二次萃取重點）、`Implications`。重點要少而清楚，不把全部內容都視為重點。
+4. `Express`：把資料轉成可用輸出。盡量產生 `Action Items`、`Possible Outputs`（文章、簡報、專案素材、決策 memo、SOP、清單）、`Questions`、`Related Notes`；若無立即行動，也說明未來可用情境。
 
 ## Note Template
 
-新增整理後的 Markdown 筆記時，優先使用以下結構：
+新增整理後的 Markdown 筆記優先使用：
 
 ```markdown
 ---
@@ -220,51 +74,43 @@ status:
 ## Questions
 ```
 
-欄位說明：
+欄位：
 
-- `title`：清楚描述內容，不要只用來源標題。
+- `title`：清楚描述內容，不只用來源標題。
 - `source`：網址、書名、作者、對話、檔案或其他來源。
-- `created`：建立日期，格式使用 `YYYY-MM-DD`。
-- `updated`：最後更新日期，格式使用 `YYYY-MM-DD`。
+- `created` / `updated`：使用 `YYYY-MM-DD`。
 - `para`：`project`、`area`、`resource`、`archive` 或 `inbox`。
-- `tags`：使用少量有用 tags，避免標籤爆炸。
-- `status`：例如 `captured`、`organized`、`distilled`、`expressed`、`needs-review`。
+- `tags`：少量有用 tags，避免標籤爆炸。
+- `status`：如 `captured`、`organized`、`distilled`、`expressed`、`needs-review`。
 
 ## File Naming
 
-檔名要可讀、可搜尋、穩定。
-
-建議格式：
+檔名需可讀、可搜尋、穩定：
 
 ```text
 YYYY-MM-DD - descriptive-title.md
 ```
 
-範例：
+例：
 
 ```text
 2026-05-17 - building-a-second-brain-code-para.md
 2026-05-17 - ai-tools-for-writing-workflow.md
 ```
 
-檔名原則：
-
-- 使用英文小寫、數字與 hyphen，避免空白造成工具相容性問題。
-- 不確定標題時先用暫定標題，但內容中標記 `needs-review`。
-- 不要建立過長檔名。
+使用英文小寫、數字與 hyphen，避免空白；標題不確定時用暫定標題並標 `needs-review`；不要過長。
 
 ## Linking Guidelines
 
-- 如果同一主題已有相關筆記，應在 `Related Notes` 加入 Markdown 連結。
-- 不要為了連結而連結，只連真正可能幫助回顧或輸出的內容。
-- 如果使用者未明確要求，不依賴 Obsidian 專屬語法；優先使用標準 Markdown 連結。
-- 若未來使用 Obsidian，可接受 `[[wikilinks]]`，但本知識庫預設仍應能用一般 Markdown 閱讀。
+- 同主題已有相關筆記時，在 `Related Notes` 加 Markdown 連結。
+- 只連真正有助回顧或輸出的內容。
+- 未明確要求時不依賴 Obsidian 專屬語法，優先標準 Markdown；可接受 `[[wikilinks]]`，但知識庫預設應能用一般 Markdown 閱讀。
 
 ## Directory Index Rules
 
-每個主要資料夾都應該有一份 `目錄.md`，作為人類快速瀏覽與 AI 低 token 檢索的索引頁。
+每個主要資料夾都應有 `目錄.md`，作為人類快速瀏覽與 AI 低 token 檢索索引。AI 回答、搜尋或整理新資料時，先讀相關 `目錄.md`，再決定是否讀全文。
 
-必須維護的索引頁：
+必須維護：
 
 ```text
 00_Inbox/目錄.md
@@ -275,37 +121,19 @@ YYYY-MM-DD - descriptive-title.md
 90_Outputs/目錄.md
 ```
 
-### Index Purpose
+每份 `目錄.md` 應包含：資料夾用途、瀏覽重點、索引表格（`筆記`、`狀態`、`摘要`、`更新日期`、`可能用途`）、AI 檢索提示。表格摘要限 1-2 句；細節連回完整筆記，不放全文。
 
-- `目錄.md` 只保存高密度摘要，不保存完整筆記內容。
-- AI 回答問題、搜尋資料或整理新資料時，應先讀相關資料夾的 `目錄.md`，再決定是否讀取完整筆記。
-- 避免一開始就掃描大量筆記全文，以降低 token 消耗。
-- 人類也應能透過 `目錄.md` 快速知道資料夾裡有哪些內容、狀態與可能用途。
+新增、更新、移動、封存或刪除筆記時，必須同步維護相關 `目錄.md`：
 
-### Index Format
-
-每份 `目錄.md` 應包含：
-
-- 資料夾用途
-- 瀏覽重點
-- 索引表格：`筆記`、`狀態`、`摘要`、`更新日期`、`可能用途`
-- AI 檢索提示
-
-索引表格中的每筆摘要控制在 1-2 句。若需要更多細節，連到完整筆記，不要把全文放進目錄。
-
-### Index Maintenance
-
-當 agent 新增、更新、移動、封存或刪除筆記時，必須同步維護相關 `目錄.md`：
-
-- 新增筆記：在該資料夾 `目錄.md` 加入一列。
-- 更新筆記：更新 `狀態`、`摘要`、`更新日期` 或 `可能用途`。
-- 移動筆記：從舊資料夾 `目錄.md` 移除或標記已移動，並加入新資料夾 `目錄.md`。
-- 封存筆記：在 `40_Archives/目錄.md` 註明封存原因。
-- Inbox 筆記：在 `00_Inbox/目錄.md` 標明 `needs-review`、缺少來源或待分類原因。
+- 新增：在目標資料夾 `目錄.md` 加一列。
+- 更新：同步 `狀態`、`摘要`、`更新日期` 或 `可能用途`。
+- 移動：從舊目錄移除或標記已移動，並加入新目錄。
+- 封存：在 `40_Archives/目錄.md` 註明封存原因。
+- Inbox：在 `00_Inbox/目錄.md` 標明 `needs-review`、缺少來源或待分類原因。
 
 ## Tooling / YouTube Transcript Capture
 
-本知識庫會常用 YouTube 字幕作為 inbox 資料來源。處理 YouTube 連結時，優先使用固定工具，不要手寫一次性腳本。
+處理 YouTube 連結時，優先用固定工具抓字幕到 inbox，不手寫一次性腳本。
 
 工具位置：
 
@@ -313,7 +141,7 @@ YYYY-MM-DD - descriptive-title.md
 toolbox/youtube_transcript_to_inbox.py
 ```
 
-指定 Python 環境：
+指定 Python：
 
 ```text
 C:\Users\User\anaconda3\envs\py_3_13_13\python.exe
@@ -326,33 +154,25 @@ youtube-transcript-api
 yt-dlp
 ```
 
-安裝或更新套件：
+安裝或更新：
 
 ```powershell
 & 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' -m pip install youtube-transcript-api yt-dlp
 ```
 
-抓取 YouTube 字幕到 `00_Inbox/`：
+抓取：
 
 ```powershell
 & 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' toolbox/youtube_transcript_to_inbox.py "<youtube-url>"
 ```
 
-工具行為：
+工具行為：用 `yt-dlp` 抓 title、channel、canonical URL 等 metadata；用 `youtube-transcript-api` 抓公開字幕；語言優先 `zh-TW`、`zh-Hant`、`zh`、`en`；輸出到 `00_Inbox/YYYY-MM-DD - slug-transcript.md`；若已有相同 `source:` 則更新既有檔避免重複；成功後同步 `00_Inbox/目錄.md`，狀態 `captured / needs-review`；若無公開字幕、需登入或失敗，不建空檔也不更新目錄。
 
-- 使用 `yt-dlp` 抓影片 metadata，例如 title、channel、canonical URL。
-- 使用 `youtube-transcript-api` 抓公開可取得的字幕。
-- 字幕語言優先順序預設為 `zh-TW`、`zh-Hant`、`zh`、`en`。
-- 輸出 Markdown 到 `00_Inbox/YYYY-MM-DD - slug-transcript.md`。
-- 若 `00_Inbox/` 已有相同 `source:` 的逐字稿，工具會更新既有檔案，避免重複。
-- 成功後會同步更新 `00_Inbox/目錄.md`，狀態標記為 `captured / needs-review`。
-- 若影片沒有公開字幕、需要登入或字幕抓取失敗，不要建立空檔案，也不要更新目錄。
-
-抓完字幕後，逐字稿仍只是 `Capture` 階段。若使用者要求整理內容，再依 `CODE` 和 `PARA` 另行萃取、分類與輸出。
+抓完字幕仍只是 `Capture`；若使用者要求整理，再依 `CODE` / `PARA` 萃取、分類、輸出。
 
 ## Tooling / PDF Extraction
 
-本知識庫會常用 PDF 作為 inbox 資料來源。處理 PDF 時，優先使用固定工具做原始抽取，不要手寫一次性腳本。
+處理 PDF 時，優先用固定工具做 raw extraction 到 inbox，不手寫一次性腳本。
 
 工具位置：
 
@@ -360,7 +180,7 @@ yt-dlp
 toolbox/pdf_extract_to_inbox.py
 ```
 
-指定 Python 環境：
+指定 Python：
 
 ```text
 C:\Users\User\anaconda3\envs\py_3_13_13\python.exe
@@ -372,46 +192,37 @@ C:\Users\User\anaconda3\envs\py_3_13_13\python.exe
 pymupdf
 ```
 
-安裝或更新套件：
+安裝或更新：
 
 ```powershell
 & 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' -m pip install pymupdf
 ```
 
-抽取 PDF 到 `00_Inbox/`：
+抽取：
 
 ```powershell
 & 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' toolbox/pdf_extract_to_inbox.py "<pdf-path>"
 ```
 
-工具行為：
+工具行為：用 `PyMuPDF` 讀 PDF metadata、頁數、每頁可選取文字與內嵌圖片；輸出到 `00_Inbox/YYYY-MM-DD - slug-extract.md`；圖片存到 `00_Inbox/assets/<pdf-slug>/` 並在 Markdown 記錄頁碼與相對連結；若已有相同 `source:` 則更新既有檔避免重複；成功後同步 `00_Inbox/目錄.md`，狀態 `captured / needs-review`；只做 raw extraction，不做 OCR、AI 視覺解讀、摘要或行動項目。
 
-- 使用 `PyMuPDF` 讀取 PDF metadata、頁數、每頁可選取文字與內嵌圖片。
-- 輸出 Markdown 到 `00_Inbox/YYYY-MM-DD - slug-extract.md`。
-- 抽出的圖片保存到 `00_Inbox/assets/<pdf-slug>/`，並在 Markdown 內記錄頁碼與相對連結。
-- 若 `00_Inbox/` 已有相同 `source:` 的 PDF 抽取筆記，工具會更新既有檔案，避免重複。
-- 成功後會同步更新 `00_Inbox/目錄.md`，狀態標記為 `captured / needs-review`。
-- 這版只做 raw extraction：不做 OCR，不做 AI 視覺解讀，不直接產生摘要或行動項目。
-
-抽完 PDF 後，抽取檔仍只是 `Capture` 階段。若使用者要求整理內容，再依 `CODE` 和 `PARA` 另行萃取、分類與輸出。
+抽完 PDF 仍只是 `Capture`；若使用者要求整理，再依 `CODE` / `PARA` 萃取、分類、輸出。
 
 ## Handling New Inputs
 
-當使用者提供新資料時，agent 應該：
+使用者提供新資料時：
 
-1. 判斷資料類型：文章、書摘、影片摘要、想法、任務、會議紀錄、研究素材、決策材料等。
-2. 執行 `Capture`：摘要來源與保留重點。
-3. 執行 `Organize`：選擇 PARA 位置。
-4. 執行 `Distill`：萃取最重要內容。
-5. 執行 `Express`：提出行動、輸出或後續問題。
+1. 判斷類型：文章、書摘、影片摘要、想法、任務、會議紀錄、研究素材、決策材料等。
+2. `Capture`：摘要來源與保留重點。
+3. `Organize`：選擇 PARA 位置。
+4. `Distill`：萃取最重要內容。
+5. `Express`：提出行動、輸出或後續問題。
 6. 建立或更新對應 Markdown 筆記。
-7. 更新對應資料夾的 `目錄.md`。
+7. 更新對應資料夾 `目錄.md`。
 
-如果資料不足以整理成完整筆記，建立 inbox note，保留缺口與後續問題。
+若資料不足以整理成完整筆記，建立 inbox note，保留缺口與後續問題。
 
 ## Classification Rules
-
-使用以下問題判斷 PARA：
 
 ```text
 這會幫助我完成某個有期限或成果的事情嗎？
@@ -423,33 +234,27 @@ pymupdf
 這是未來可能有用的主題、素材或興趣嗎？
 -> Yes: Resource
 
-這已經完成、暫停、過期或不再活躍嗎？
+這已完成、暫停、過期或不再活躍嗎？
 -> Yes: Archive
 
 以上都不確定嗎？
 -> Inbox + needs-review
 ```
 
-同一份資料可以在內容中提到多個用途，但檔案應優先放在最能促成行動的位置。
+同一資料可提多種用途，但檔案應放在最能促成行動的位置。
 
 ## Quality Bar
 
-整理完成的筆記應該符合：
-
-- 10 秒內能看懂這份資料為什麼重要。
-- 1 分鐘內能找到最有用的重點。
-- 未來能直接拿來支援一個 project、area、decision 或 output。
-- 有來源、有摘要、有萃取、有可能用途。
-- 不因過度分類而增加維護成本。
+整理後筆記應符合：10 秒內看懂重要性；1 分鐘內找到最有用重點；未來可直接支援 project、area、decision 或 output；有來源、摘要、萃取、可能用途；不因過度分類增加維護成本。
 
 ## Agent Behavior
 
-- 在編輯前先檢查是否已有同名或高度相關筆記，避免重複。
-- 優先更新既有筆記；只有主題明顯不同時才建立新筆記。
-- 不要刪除使用者資料，除非使用者明確要求。
-- 不要把所有資料都放進 `Resources`；先判斷是否支援 active project 或 ongoing area。
-- 不要只輸出摘要；必須盡量包含 implications、action items 或 possible outputs。
-- 若做出分類假設，要在筆記中簡短註明。
-- 若需要使用者決定，先放入 `00_Inbox/`，並列出清楚的問題。
-- 檢索資料時先讀 `目錄.md`，只有目錄顯示相關時才讀完整筆記。
-- 新增、更新、移動或封存筆記後，必須同步更新相關資料夾的 `目錄.md`。
+- 讀寫 Markdown 與索引檔一律使用 UTF-8；在 PowerShell 讀取或寫入繁中內容時明確指定 `-Encoding UTF8`，避免預設編碼造成亂碼。
+- 編輯前先查是否已有同名或高度相關筆記；優先更新既有筆記，主題明顯不同才新建。
+- 不刪除使用者資料，除非使用者明確要求。
+- 不把所有資料都放 `Resources`；先判斷是否支援 active project 或 ongoing area。
+- 不只輸出摘要；盡量包含 implications、action items 或 possible outputs。
+- 做出分類假設時，在筆記中簡短註明。
+- 需使用者決定時，先放 `00_Inbox/` 並列清楚問題。
+- 檢索資料先讀 `目錄.md`，只有目錄顯示相關時才讀完整筆記。
+- 新增、更新、移動或封存筆記後，必須同步更新相關 `目錄.md`。

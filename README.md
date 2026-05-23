@@ -1,128 +1,79 @@
 # 第二大腦使用說明
 
-這是一個用 Markdown 管理的 Second Brain，用來保存、整理、萃取並利用你找到的資料。這個知識庫採用《Building a Second Brain》的兩個核心方法：
+這是用 Markdown 管理的 Second Brain，用來保存、整理、萃取並利用資料。知識庫採用 Tiago Forte《Building a Second Brain》的核心方法：
 
 - `CODE`：Capture、Organize、Distill、Express
 - `PARA`：Projects、Areas、Resources、Archives
+- `Progressive Summarization`：逐層萃取重點，讓筆記未來可重用
 
-根目錄的 `AGENTS.md` 是給 AI agent 讀的工作規範；這份 `README.md` 是給你日常使用時看的快速說明。
+`README.md` 是給人看的快速入口；`AGENTS.md` 是給 AI agent 讀的完整工作規範。請 AI 整理資料時，直接要求它依照 `AGENTS.md` 執行。
 
-## 資料夾用途
+## 資料夾
 
 ```text
-00_Inbox/       暫存未整理、還不知道怎麼歸類的資料
+00_Inbox/       尚未整理、來源不完整、歸類不明或需確認的資料
 10_Projects/    有明確成果、期限或完成條件的專案資料
-20_Areas/       需要長期維護的責任領域
-30_Resources/   未來可能有用的主題、興趣、研究素材
-40_Archives/    已完成、暫停、過期或不再活躍的資料
-90_Outputs/     從筆記轉化出來的文章、簡報、清單、報告等成果
+20_Areas/       需要長期維護、沒有明確結束時間的責任領域
+30_Resources/   未來可能有用的主題、研究素材與參考內容
+40_Archives/    已完成、暫停、過期或不再活躍但仍可查找的資料
+90_Outputs/     從筆記轉化出的文章、簡報、清單、SOP、報告等成果
+toolbox/         YouTube 字幕與 PDF 抽取等固定工具
 ```
 
-## 最簡單的使用方式
+每個主要資料夾都有 `目錄.md`。找資料時先看目錄，再決定是否打開完整筆記；新增、更新、移動或封存筆記後，也要同步更新相關目錄。
 
-1. 先把新資料丟進 `00_Inbox/`。
-2. 請 AI 依照 `AGENTS.md` 整理這份資料。
-3. AI 會判斷它應該放入 `Projects`、`Areas`、`Resources` 或 `Archives`。
-4. AI 會用 `CODE` 流程整理成可重用的 Markdown 筆記。
-5. AI 會同步更新對應資料夾的 `目錄.md`。
-6. 如果資料能變成文章、簡報、決策 memo、行動清單或 SOP，就放入 `90_Outputs/`。
+## 最簡單流程
 
-你可以直接對 AI 說：
+1. 新資料先放 `00_Inbox/`，或直接貼給 AI。
+2. 請 AI 依 `AGENTS.md` 執行 `CODE` 和 `PARA`。
+3. AI 先判斷用途，再決定放到 Project、Area、Resource、Archive 或 Inbox。
+4. AI 整理成可重用 Markdown，補上摘要、重點、萃取、行動與可能輸出。
+5. AI 同步更新對應資料夾的 `目錄.md`。
+6. 可轉成成果的內容，放入 `90_Outputs/`。
+
+常用指令：
 
 ```text
-請依照 AGENTS.md，用 CODE 和 PARA 整理 00_Inbox 裡的新資料。
+請依照 AGENTS.md，用 CODE 和 PARA 整理 00_Inbox 裡的新資料，並同步更新目錄.md。
 ```
-
-或：
 
 ```text
-請把這篇文章整理成第二大腦筆記，判斷 PARA 分類，萃取重點，並提出可能輸出。
+請先讀各資料夾的目錄.md，再找與這個問題相關的筆記；只有必要時才讀完整筆記。
 ```
 
-## 目錄.md 的用途
+## PARA 判斷
 
-每個主要資料夾都有一份 `目錄.md`，它是該資料夾的索引頁。
-
-用途：
-
-- 讓你快速知道資料夾裡有哪些內容。
-- 讓 AI 先讀短索引，再決定要不要讀完整筆記。
-- 避免未來資料變多時，每次都掃描大量筆記，浪費 token。
-- 記錄每份筆記的狀態、摘要、更新日期與可能用途。
-
-使用方式：
-
-1. 找資料時，先打開相關資料夾的 `目錄.md`。
-2. 如果目錄摘要符合需求，再打開完整筆記。
-3. 新增、移動、更新或封存筆記後，請 AI 同步更新 `目錄.md`。
-
-你可以直接對 AI 說：
-
-```text
-請先讀各資料夾的目錄.md，再找與這個問題相關的筆記，不要一開始就讀全部全文。
-```
-
-## PARA 判斷方式
-
-整理資料時，先問這幾個問題：
+整理資料時先判斷用途，不要只看主題：
 
 ```text
 這會幫助我完成某個有期限或成果的事情嗎？
--> 放到 10_Projects
+-> 10_Projects
 
-這是我需要長期維持或負責的領域嗎？
--> 放到 20_Areas
+這是我需要長期維持標準或負責的領域嗎？
+-> 20_Areas
 
 這是未來可能有用的主題、素材或興趣嗎？
--> 放到 30_Resources
+-> 30_Resources
 
-這已經完成、暫停、過期或不再活躍嗎？
--> 放到 40_Archives
+這已完成、暫停、過期或不再活躍嗎？
+-> 40_Archives
 
-我還不確定嗎？
--> 先放到 00_Inbox，標記 needs-review
+以上都不確定嗎？
+-> 00_Inbox + needs-review
 ```
 
-重點是先判斷「用途」，不要只根據「主題」分類。例如一篇 AI 寫作文章，如果正在支援某個文章專案，就放 `10_Projects/`；如果只是未來參考，才放 `30_Resources/`。
+例：一篇 AI 寫作文章，如果正在支援某個文章專案，放 `10_Projects/`；如果只是未來參考，才放 `30_Resources/`。
 
-## CODE 整理流程
+## CODE 整理
 
-### Capture
+- `Capture`：保留來源、作者、網址、日期、上下文、核心摘要、重要觀點、數據、問題、靈感。
+- `Organize`：依 `PARA` 放到最能支援行動的位置。
+- `Distill`：用 `Progressive Summarization` 萃取；`Summary` 建議 3-7 句，`Distilled Points` 要用粗體標出真正重要的二次萃取重點。
+- `Express`：產生下一步行動、可能輸出、後續問題與相關筆記。可能輸出包含文章、簡報、專案素材、決策 memo、SOP、清單等。
 
-捕捉值得保留的內容：
+## 筆記格式
 
-- 來源、作者、網址、日期
-- 核心摘要
-- 重要觀點、數據、問題、靈感
-- 未來可能用途
-
-### Organize
-
-用 `PARA` 決定資料位置。優先放到最能支援行動的位置。
-
-### Distill
-
-用 `Progressive Summarization` 萃取重點：
-
-- 先摘要
-- 再列 key ideas
-- 再標出真正重要的 distilled points
-- 最後寫出 implications
-
-### Express
-
-把資料轉化成可用成果：
-
-- 下一步行動
-- 可寫成的文章
-- 可做成的簡報
-- 可形成的 SOP
-- 可支援的決策
-- 後續研究問題
-
-## 建議筆記格式
-
-整理後的筆記建議使用：
+整理後筆記建議使用：
 
 ```markdown
 ---
@@ -156,41 +107,67 @@ status:
 ## Questions
 ```
 
-建議檔名：
+檔名建議：
 
 ```text
 YYYY-MM-DD - descriptive-title.md
 ```
 
-範例：
+例：
 
 ```text
 2026-05-17 - building-a-second-brain-code-para.md
 ```
 
-## 日常維護節奏
+讀寫 Markdown 與 `目錄.md` 時一律使用 UTF-8；在 PowerShell 處理繁中內容時明確指定 `-Encoding UTF8`。
 
-建議每週做一次簡單整理：
+## 固定工具
 
-1. 檢查 `00_Inbox/` 是否有未整理資料。
-2. 把能判斷用途的內容移到 PARA 對應資料夾。
-3. 將重要筆記補上 `Distilled Points`、`Action Items`、`Possible Outputs`。
-4. 把完成或不再活躍的專案移到 `40_Archives/`。
+處理 YouTube 或 PDF 時，優先使用 `toolbox/` 裡的固定工具，不手寫一次性腳本。抽取結果只算 `Capture`，若要變成可用筆記，還要再請 AI 依 `CODE` / `PARA` 整理。
+
+指定 Python：
+
+```text
+C:\Users\User\anaconda3\envs\py_3_13_13\python.exe
+```
+
+YouTube 字幕：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' toolbox/youtube_transcript_to_inbox.py "<youtube-url>"
+```
+
+PDF 抽取：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' toolbox/pdf_extract_to_inbox.py "<pdf-path>"
+```
+
+必要套件：
+
+```powershell
+& 'C:\Users\User\anaconda3\envs\py_3_13_13\python.exe' -m pip install youtube-transcript-api yt-dlp pymupdf
+```
+
+## 日常維護
+
+建議每週檢查一次：
+
+1. 清理 `00_Inbox/` 的未整理資料。
+2. 將可判斷用途的內容移到 PARA 對應資料夾。
+3. 為重要筆記補上 `Distilled Points`、`Action Items`、`Possible Outputs`。
+4. 將完成或不活躍的專案移到 `40_Archives/`。
 5. 更新所有有變動資料夾的 `目錄.md`。
-6. 從重要筆記中挑一個轉成 `90_Outputs/` 裡的成果。
+6. 從重要筆記挑一個轉成 `90_Outputs/` 裡的成果。
 
-## 給 AI 的常用指令
+## 常用 AI 指令
 
 ```text
 請整理 00_Inbox 裡尚未整理的資料，依照 AGENTS.md 執行 CODE 和 PARA。
 ```
 
 ```text
-請先讀各資料夾的目錄.md，再找相關筆記；只有必要時才讀完整筆記。
-```
-
-```text
-請檢查這份筆記應該屬於 Project、Area、Resource 還是 Archive，並說明理由。
+請判斷這份筆記應屬於 Project、Area、Resource 還是 Archive，並說明理由。
 ```
 
 ```text
@@ -198,11 +175,7 @@ YYYY-MM-DD - descriptive-title.md
 ```
 
 ```text
-請從 30_Resources 裡找出可以轉成文章或簡報的素材，產生到 90_Outputs。
-```
-
-```text
-請幫我整理 10_Projects，把已完成或不活躍的內容移到 40_Archives。
+請從 30_Resources 找出可以轉成文章或簡報的素材，產生到 90_Outputs。
 ```
 
 ```text
