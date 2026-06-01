@@ -1,2 +1,10 @@
 __pycache__/
 *.py[cod]
+
+# Local second-brain notes and generated knowledge artifacts.
+00_Inbox/
+10_Projects/
+20_Areas/
+30_Resources/
+40_Archives/
+90_Outputs/

@@ -252,6 +252,7 @@ pymupdf
 - 讀寫 Markdown 與索引檔一律使用 UTF-8；在 PowerShell 讀取或寫入繁中內容時明確指定 `-Encoding UTF8`，避免預設編碼造成亂碼。
 - 編輯前先查是否已有同名或高度相關筆記；優先更新既有筆記，主題明顯不同才新建。
 - 不刪除使用者資料，除非使用者明確要求。
+- 整理過的筆記與索引更新只留在工作區，不主動執行 `git add`、commit 或其他會把筆記納入 git repo 的操作；只有使用者明確要求版本控管特定筆記時才可依指示處理。
 - 不把所有資料都放 `Resources`；先判斷是否支援 active project 或 ongoing area。
 - 不只輸出摘要；盡量包含 implications、action items 或 possible outputs。
 - 做出分類假設時，在筆記中簡短註明。
