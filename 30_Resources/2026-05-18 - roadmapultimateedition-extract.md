@@ -1,11 +1,11 @@
 ---
 title: "RoadmapUltimateEdition PDF raw extract"
-source: 30_Resources/RoadmapUltimateEdition.pdf
+source: RoadmapUltimateEdition.pdf
 created: 2026-05-18
-updated: 2026-05-18
-para: inbox
-tags: [pdf, raw-extract, needs-review]
-status: captured
+updated: 2026-05-27
+para: resource
+tags: [pdf, raw-extract, quant-trading, source-material]
+status: source-material
 extraction_type: raw-pdf
 ---
 
@@ -13,7 +13,7 @@ extraction_type: raw-pdf
 
 ## Source
 
-- PDF: 30_Resources/RoadmapUltimateEdition.pdf
+- PDF: RoadmapUltimateEdition.pdf
 - Pages: 74
 - Extracted images: 10
 - Captured: 2026-05-18
@@ -22,6 +22,7 @@ extraction_type: raw-pdf
 
 - 這是 PDF 原始抽取檔，尚未依 CODE/PARA 萃取整理。
 - 本工具只抽取頁面文字與內嵌圖片，不做 OCR 或 AI 視覺解讀。
+- 已移至 `30_Resources/` 作為 [Quant Trading Roadmap Ultimate Edition](2026-05-17%20-%20quant-trading-roadmap-ultimate-edition.md) 的 raw source material。
 
 ## PDF Metadata
 

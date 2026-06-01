@@ -3,10 +3,10 @@ title: "Token经济学：AI时代的新货币战争 逐字稿"
 source: https://www.youtube.com/watch?v=ppRvzPXGpEw
 channel: "硅谷101"
 created: 2026-05-18
-updated: 2026-05-18
-para: inbox
-tags: [youtube, transcript, needs-review]
-status: captured
+updated: 2026-05-27
+para: resource
+tags: [youtube, transcript, ai, token-economics, source-material]
+status: source-material
 language: zh
 transcript_type: manual
 ---
@@ -23,8 +23,8 @@ transcript_type: manual
 
 ## Notes
 
-- 這是 YouTube 字幕逐字稿，尚未依 CODE/PARA 萃取整理。
-- 下一步可整理成 Summary、Key Ideas、Distilled Points、Action Items、Possible Outputs。
+- 這是 YouTube 字幕逐字稿，作為 raw source material 保留。
+- 已整理成正式 resource note：[Token 經濟學與 AI 時代的新貨幣戰爭](2026-05-27%20-%20token-economics-ai-era-currency-war.md)。
 
 ## Transcript
 
