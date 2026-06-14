@@ -29,6 +29,27 @@
 - `40_Archives/`：已完成、暫停、過期或不再活躍但仍可能查找的 projects、areas、resources、舊 outputs。Archive 是降低干擾，不是刪除。
 - `90_Outputs/`：由筆記轉化出的成果，如文章草稿、簡報大綱、決策 memo、行動清單、SOP、研究報告、腳本、課程或教學稿。
 
+### 30_Resources Topic Structure
+
+`30_Resources/` 採主題子資料夾分類，不再直接把正式筆記堆在根目錄。新增或移入 resource 時，先判斷是否符合現有主題；若不符合，再建立新的清楚主題資料夾並同步更新根目錄與子目錄 `目錄.md`。
+
+目前固定分類：
+
+```text
+30_Resources/
+10_Quant-Trading/
+20_AI-Infrastructure/
+30_AI-Agent-and-Physical-AI/
+40_Space-and-IPO/
+50_Defense-Tech/
+90_Source-Materials/
+```
+
+- 正式整理筆記放入對應主題資料夾，例如 quant trading、AI infrastructure、AI agent / Physical AI、space / IPO、defense tech。
+- raw source、transcript、PDF extract、原始補充資料與 PDF 放入 `30_Resources/90_Source-Materials/`，並依主題建立子資料夾；日常瀏覽優先讀正式筆記，只有查證、引用或二次萃取時才讀 source materials。
+- 每個 `30_Resources` 主題子資料夾都應有自己的 `目錄.md`，格式同 Directory Index Rules。
+- 移動 resource 後必須修正所有相對 Markdown links、frontmatter 中的本地來源路徑、相關筆記連結，並追加 `Version History`。
+
 ## CODE Workflow
 
 整理新資料時依序執行：
@@ -72,6 +93,8 @@ status:
 ## Related Notes
 
 ## Questions
+
+## Version History
 ```
 
 欄位：
@@ -82,6 +105,22 @@ status:
 - `para`：`project`、`area`、`resource`、`archive` 或 `inbox`。
 - `tags`：少量有用 tags，避免標籤爆炸。
 - `status`：如 `captured`、`organized`、`distilled`、`expressed`、`needs-review`。
+
+版本歷史：
+
+- 每份新筆記都必須包含 `## Version History`。
+- 每次實質更新筆記內容時，必須追加一列版本紀錄；不要覆蓋既有版本歷史。
+- 版本歷史使用表格格式：
+
+```markdown
+| 日期 | 版本 | 變更摘要 |
+| --- | --- | --- |
+| YYYY-MM-DD | v1.0 | 初版整理。 |
+```
+
+- `v1.0` 用於初版；後續一般補充用 `v1.1`、`v1.2`；大幅重寫、結構重整或用途轉換可用 `v2.0`。
+- 小型修正如 typo、連結格式或排版微調可不新增版本紀錄，但仍需更新 frontmatter `updated`。
+- `目錄.md` 是索引檔，不強制加入 `Version History`，除非使用者明確要求。
 
 ## File Naming
 
@@ -218,7 +257,8 @@ pymupdf
 4. `Distill`：萃取最重要內容。
 5. `Express`：提出行動、輸出或後續問題。
 6. 建立或更新對應 Markdown 筆記。
-7. 更新對應資料夾 `目錄.md`。
+7. 新增或追加 `Version History`，記錄本次整理、補充、移動、封存、輸出化或內容修訂。
+8. 更新對應資料夾 `目錄.md`。
 
 若資料不足以整理成完整筆記，建立 inbox note，保留缺口與後續問題。
 
@@ -259,3 +299,4 @@ pymupdf
 - 需使用者決定時，先放 `00_Inbox/` 並列清楚問題。
 - 檢索資料先讀 `目錄.md`，只有目錄顯示相關時才讀完整筆記。
 - 新增、更新、移動或封存筆記後，必須同步更新相關 `目錄.md`。
+- 新增或更新既有筆記時，必須維護 `Version History`；既有筆記若尚無此區塊，更新時補上並加入本次版本紀錄。
